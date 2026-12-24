@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b14"><title>LIGHT BATTLE AR</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
+<body><main id="app">
+<video id="camera" autoplay playsinline muted></video><canvas id="fx"></canvas><div class="vignette"></div>
+<header class="topbar"><div class="brand"><span class="brand-mark">✦</span><div><b>LIGHT BATTLE</b><small>AR TEAM ARENA</small></div></div><div class="status"><i id="statusDot"></i><span id="statusText">OFFLINE</span></div></header>
+<section id="lobby" class="panel">
+<div class="eyebrow">TACTICAL NETWORK // V2.0</div><h1>ENTER THE<br><em>LIGHT ZONE</em></h1><p class="intro">Squad up. Choose your weapon. Own the arena.</p>
+<label class="field-label">CALLSIGN</label><input id="playerName" maxlength="14" placeholder="PLAYER" value="PLAYER">
+<label class="field-label space">MATCH FORMAT</label><div class="segmented"><button class="mode active" data-mode="2">2 V 2</button><button class="mode" data-mode="3">3 V 3</button></div>
+<button id="createBtn" class="primary">CREATE TEAM ROOM ↗</button><div class="or">OR JOIN YOUR FRIENDS</div>
+<div class="join-row"><input id="roomInput" maxlength="6" placeholder="ROOM CODE"><button id="joinBtn">JOIN</button></div>
+<div id="roomInfo" class="room-info" hidden></div><p class="micro">Share the room code. Up to 4 or 6 players can join from anywhere using the internet.</p><p id="error" class="error"></p>
+</section>
+<section id="gameHud" hidden>
+<div class="hud-row"><div class="team-card blue"><small>BLUE SQUAD</small><div id="blueTeam" class="team-list">Waiting...</div></div><div class="room-pill"><small>ROOM</small><b id="roomCodeHud">------</b><strong id="timer">LIVE</strong></div><div class="team-card red"><small>RED SQUAD</small><div id="redTeam" class="team-list">Waiting...</div></div></div>
+<div class="center-reticle"><span></span></div><div class="aim-label" id="aimLabel">TAP FIRE TO ATTACK THE OTHER TEAM</div>
+<div class="bottom-hud"><div class="scorebox"><small>BLUE</small><b id="blueScore">00</b></div><div class="weapon-info"><small id="gunName">PULSE BLASTER</small><select id="gunSelect" aria-label="Choose weapon"><option value="pulse">Pulse Blaster</option><option value="rapid">Rapid SMG</option><option value="heavy">Heavy Cannon</option><option value="sniper">Photon Sniper</option></select><small id="ammoLabel">∞ ENERGY</small></div><button id="fireBtn" class="fire"><span>ϟ</span> FIRE</button><div class="scorebox right"><small>RED</small><b id="redScore">00</b></div></div>
+<div class="coinbar">◈ <b id="coinCount">0</b> COINS <button id="shopBtn">WEAPON BAY</button></div><div id="toast" class="toast"></div>
+</section>
+<section id="shop" class="panel" hidden><div class="eyebrow">ARMORY // LOADOUT</div><h2>WEAPON BAY</h2><p class="intro">Spend match coins to unlock weapons.</p><div id="weaponList"></div><button id="closeShop" class="primary">BACK TO BATTLE</button></section>
+<section id="result" class="panel result" hidden><div class="eyebrow">BATTLE REPORT</div><h2 id="resultTitle">VICTORY</h2><p id="resultText"></p><p class="reward">REWARD <b id="rewardCoins">+0</b> COINS</p><button id="againBtn" class="primary">RETURN TO LOBBY ↗</button></section>
+<div class="rotate-hint">For the best view, rotate your phone sideways.</div></main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="app.js"></script></body></html>
